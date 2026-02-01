@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Carbon Intensity History</h1>
+    <form method="post">
+        {% csrf_token %}
+        <input type="date" name="date" required>
+        <button type="submit">Check Carbon Intensity</button>
+    </form>
+    <h2>History</h2>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Index Value</th>
+        </tr>
+        {% for item in history %}
+        <tr>
+            <td>{{ item.date }}</td>
+            <td>{{ item.description }}</td>
+            <td>{{ item.index_value }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+
+</html>
